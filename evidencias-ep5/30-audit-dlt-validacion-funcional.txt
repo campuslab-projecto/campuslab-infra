@@ -1,0 +1,22 @@
+CAMPUSLAB EP5 - VALIDACION FUNCIONAL DLT MS-AUDIT
+Fecha: 2026-12-07 17:19:16
+Entorno: Docker local - instancia aislada
+Grupo: campuslab-audit-ep5-isolated-group
+
+========== MENSAJE RECUPERADO ==========
+DLT: campuslab.audit.booking.ep5.test.DLT
+Particion: 1
+Mensaje: EP5_TEST_AUDIT_JSON_INVALIDO
+Validacion de contenido: OK
+
+========== OFFSETS DLT ==========
+campuslab.audit.booking.ep5.test.DLT:0:0
+campuslab.audit.booking.ep5.test.DLT:1:1
+campuslab.audit.booking.ep5.test.DLT:2:0
+
+========== GRUPO CONSUMIDOR ==========
+
+GROUP                              TOPIC                            PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                        HOST            CLIENT-ID
+campuslab-audit-ep5-isolated-group campuslab.audit.booking.ep5.test 0          -               0               -               consumer-campuslab-audit-ep5-isolated-group-1-26e9ceda-24b3-4702-a165-b8ca359f1ab8 /[IP_PRIVADA_1]    consumer-campuslab-audit-ep5-isolated-group-1
+campuslab-audit-ep5-isolated-group campuslab.audit.booking.ep5.test 1          1               1               0               consumer-campuslab-audit-ep5-isolated-group-1-26e9ceda-24b3-4702-a165-b8ca359f1ab8 /[IP_PRIVADA_1]    consumer-campuslab-audit-ep5-isolated-group-1
+campuslab-audit-ep5-isolated-group campuslab.audit.booking.ep5.test 2          -               0               -               consumer-campuslab-audit-ep5-isolated-group-1-26e9ceda-24b3-4702-a165-b8ca359f1ab8 /[IP_PRIVADA_1]    consumer-campuslab-audit-ep5-isolated-group-1
