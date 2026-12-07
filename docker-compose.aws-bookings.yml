@@ -1,4 +1,4 @@
-﻿services:
+services:
   campuslab-ms-bookings:
     environment:
       DB_URL: "${AWS_RDS_JDBC_URL:?Configurar AWS_RDS_JDBC_URL}"
@@ -7,7 +7,7 @@
       DB_PASSWORD: "${AWS_RDS_PASSWORD:?Configurar AWS_RDS_PASSWORD}"
       DB_DIALECT: "org.hibernate.dialect.PostgreSQLDialect"
       KAFKA_BOOTSTRAP_SERVERS: "${AWS_KAFKA_PRIVATE_IP:?Configurar AWS_KAFKA_PRIVATE_IP}:19092,${AWS_KAFKA_PRIVATE_IP}:19093,${AWS_KAFKA_PRIVATE_IP}:19094"
-      RABBITMQ_HOST: "${AWS_KAFKA_PRIVATE_IP:?Configurar AWS_KAFKA_PRIVATE_IP}"
+      RABBITMQ_HOST: "${AWS_RABBITMQ_HOST:?Configurar AWS_RABBITMQ_HOST}"
 
   campuslab-ms-audit:
     environment:
@@ -23,8 +23,8 @@
 
   campuslab-ms-rabbit-admin:
     environment:
-      RABBITMQ_HOST: "${AWS_KAFKA_PRIVATE_IP:?Configurar AWS_KAFKA_PRIVATE_IP}"
+      RABBITMQ_HOST: "${AWS_RABBITMQ_HOST:?Configurar AWS_RABBITMQ_HOST}"
 
   campuslab-ms-notify:
     environment:
-      RABBITMQ_HOST: "${AWS_KAFKA_PRIVATE_IP:?Configurar AWS_KAFKA_PRIVATE_IP}"
+      RABBITMQ_HOST: "${AWS_RABBITMQ_HOST:?Configurar AWS_RABBITMQ_HOST}"
