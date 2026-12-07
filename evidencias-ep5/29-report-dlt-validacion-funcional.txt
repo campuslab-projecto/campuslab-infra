@@ -1,0 +1,32 @@
+CAMPUSLAB EP5 - VALIDACION FUNCIONAL DLT MS-REPORT
+Fecha: 2026-12-07 16:59:04
+Entorno: Docker local - instancia aislada
+Grupo: campuslab-report-ep5-isolated-group
+
+========== RESERVAS ==========
+DLT: campuslab.report.booking.ep5.test.DLT
+Mensaje: EP5_TEST_BOOKING_JSON_INVALIDO
+Validacion de contenido: OK
+
+========== OCUPACION ==========
+DLT: campuslab.report.occupancy.ep5.test.DLT
+Mensaje: EP5_TEST_OCCUPANCY_JSON_INVALIDO
+Validacion de contenido: OK
+
+========== OFFSETS DLT ==========
+campuslab.report.booking.ep5.test.DLT:0:0
+campuslab.report.booking.ep5.test.DLT:1:1
+campuslab.report.booking.ep5.test.DLT:2:0
+campuslab.report.occupancy.ep5.test.DLT:0:0
+campuslab.report.occupancy.ep5.test.DLT:1:1
+campuslab.report.occupancy.ep5.test.DLT:2:0
+
+========== GRUPO CONSUMIDOR ==========
+
+GROUP                               TOPIC                               PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                         HOST            CLIENT-ID
+campuslab-report-ep5-isolated-group campuslab.report.booking.ep5.test   0          -               0               -               consumer-campuslab-report-ep5-isolated-group-1-0a9bd12a-bb47-46b8-8fbf-463c2fcf7622 /[IP_PRIVADA_1]    consumer-campuslab-report-ep5-isolated-group-1
+campuslab-report-ep5-isolated-group campuslab.report.booking.ep5.test   1          1               1               0               consumer-campuslab-report-ep5-isolated-group-1-0a9bd12a-bb47-46b8-8fbf-463c2fcf7622 /[IP_PRIVADA_1]    consumer-campuslab-report-ep5-isolated-group-1
+campuslab-report-ep5-isolated-group campuslab.report.booking.ep5.test   2          -               0               -               consumer-campuslab-report-ep5-isolated-group-1-0a9bd12a-bb47-46b8-8fbf-463c2fcf7622 /[IP_PRIVADA_1]    consumer-campuslab-report-ep5-isolated-group-1
+campuslab-report-ep5-isolated-group campuslab.report.occupancy.ep5.test 0          -               0               -               consumer-campuslab-report-ep5-isolated-group-2-8cdaeca3-ddda-4cdf-aba9-b0f3ba4f19bd /[IP_PRIVADA_1]    consumer-campuslab-report-ep5-isolated-group-2
+campuslab-report-ep5-isolated-group campuslab.report.occupancy.ep5.test 1          1               1               0               consumer-campuslab-report-ep5-isolated-group-2-8cdaeca3-ddda-4cdf-aba9-b0f3ba4f19bd /[IP_PRIVADA_1]    consumer-campuslab-report-ep5-isolated-group-2
+campuslab-report-ep5-isolated-group campuslab.report.occupancy.ep5.test 2          -               0               -               consumer-campuslab-report-ep5-isolated-group-2-8cdaeca3-ddda-4cdf-aba9-b0f3ba4f19bd /[IP_PRIVADA_1]    consumer-campuslab-report-ep5-isolated-group-2
