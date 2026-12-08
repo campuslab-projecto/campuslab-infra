@@ -1,3 +1,10 @@
 .env
 .idea/
 *.iml
+
+# Archivos privados de entorno
+.env.*
+!*.env.example
+aws-backend.env
+aws-backend.env.*
+!aws-backend.env.example
