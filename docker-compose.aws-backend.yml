@@ -7,7 +7,7 @@ services:
   # BACKEND FOR FRONTEND
   # ==========================================
   campuslab-bff:
-    image: campuslab/bff:ep5
+    image: campuslab/bff:ep5-final-20261208
     ports:
       - "8080:8080"
     environment:
@@ -39,7 +39,7 @@ services:
       - "8087"
 
   campuslab-ms-bookings:
-    image: campuslab/bookings:ep5-candidate
+    image: campuslab/bookings:ep5-final-20261208
     ports:
       - "127.0.0.1:8081:8081"
     environment:
