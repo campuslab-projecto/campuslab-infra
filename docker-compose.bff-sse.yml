@@ -1,0 +1,3 @@
+services:
+  campuslab-bff:
+    image: campuslab-bff:sse-ep5-v2
