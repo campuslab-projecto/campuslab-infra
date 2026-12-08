@@ -15,14 +15,29 @@ services:
       AUDIT_SERVICE_URL: "http://campuslab-ms-audit:8084"
       RABBIT_ADMIN_SERVICE_URL: "http://campuslab-ms-rabbit-admin:8082"
       KAFKA_ADMIN_SERVICE_URL: "http://campuslab-ms-kafka-admin:8086"
+      CATALOG_SERVICE_URL: "http://campuslab-ms-catalog:8087"
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: "${AWS_ENTRA_ISSUER_URI:?Configurar AWS_ENTRA_ISSUER_URI}"
       CAMPUSLAB_SECURITY_AUDIENCE: "${AWS_ENTRA_AUDIENCE:?Configurar AWS_ENTRA_AUDIENCE}"
     depends_on:
       - campuslab-ms-bookings
+      - campuslab-ms-catalog
 
   # ==========================================
   # MICROSERVICIO DE RESERVAS
   # ==========================================
+  # ==========================================
+  # MICROSERVICIO CATALOG - ORACLE
+  # ==========================================
+  campuslab-ms-catalog:
+    image: campuslab/catalog:ep5
+    environment:
+      SPRING_PROFILES_ACTIVE: "oracle"
+      SPRING_DATASOURCE_URL: "${AWS_CATALOG_DB_URL:?Configurar AWS_CATALOG_DB_URL}"
+      SPRING_DATASOURCE_USERNAME: "${AWS_CATALOG_DB_USERNAME:?Configurar AWS_CATALOG_DB_USERNAME}"
+      SPRING_DATASOURCE_PASSWORD: "${AWS_CATALOG_DB_PASSWORD:?Configurar AWS_CATALOG_DB_PASSWORD}"
+    expose:
+      - "8087"
+
   campuslab-ms-bookings:
     image: campuslab/bookings:ep5-candidate
     ports:
