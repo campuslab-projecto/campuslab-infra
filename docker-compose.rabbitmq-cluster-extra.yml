@@ -1,0 +1,53 @@
+services:
+  rabbit2:
+    image: rabbitmq:3-management
+    container_name: campuslab-rabbit2
+    hostname: campuslab-rabbit2
+    restart: unless-stopped
+    networks:
+      - campuslab-net
+    environment:
+      RABBITMQ_NODENAME: rabbit@campuslab-rabbit2
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cp /run/secrets/erlang.cookie /var/lib/rabbitmq/.erlang.cookie
+        chmod 400 /var/lib/rabbitmq/.erlang.cookie
+        exec docker-entrypoint.sh rabbitmq-server
+    volumes:
+      - rabbit2_data:/var/lib/rabbitmq
+      - ${RABBITMQ_COOKIE_FILE}:/run/secrets/erlang.cookie:ro
+
+  rabbit3:
+    image: rabbitmq:3-management
+    container_name: campuslab-rabbit3
+    hostname: campuslab-rabbit3
+    restart: unless-stopped
+    networks:
+      - campuslab-net
+    environment:
+      RABBITMQ_NODENAME: rabbit@campuslab-rabbit3
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cp /run/secrets/erlang.cookie /var/lib/rabbitmq/.erlang.cookie
+        chmod 400 /var/lib/rabbitmq/.erlang.cookie
+        exec docker-entrypoint.sh rabbitmq-server
+    volumes:
+      - rabbit3_data:/var/lib/rabbitmq
+      - ${RABBITMQ_COOKIE_FILE}:/run/secrets/erlang.cookie:ro
+
+networks:
+  campuslab-net:
+    external: true
+    name: campuslab-infra-main_default
+
+volumes:
+  rabbit2_data:
+    external: true
+    name: campuslab_rabbit2_data
+  rabbit3_data:
+    external: true
+    name: campuslab_rabbit3_data
