@@ -43,6 +43,7 @@ services:
     ports:
       - "127.0.0.1:8081:8081"
     environment:
+      CATALOG_SERVICE_URL: "http://campuslab-ms-catalog:8087"
       DB_URL: "${AWS_RDS_JDBC_URL:?Configurar AWS_RDS_JDBC_URL}"
       DB_DRIVER: "org.postgresql.Driver"
       DB_USERNAME: "${AWS_RDS_USERNAME:?Configurar AWS_RDS_USERNAME}"
