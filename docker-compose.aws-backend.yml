@@ -8,6 +8,7 @@ services:
   # ==========================================
   campuslab-bff:
     image: campuslab/bff:ep5-final-20261208
+    restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
@@ -30,6 +31,7 @@ services:
   # ==========================================
   campuslab-ms-catalog:
     image: campuslab/catalog:ep5-final-20261208
+    restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: "oracle"
       SPRING_DATASOURCE_URL: "${AWS_CATALOG_DB_URL:?Configurar AWS_CATALOG_DB_URL}"
@@ -40,6 +42,7 @@ services:
 
   campuslab-ms-bookings:
     image: campuslab/bookings:ep5-final-20261208
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8081:8081"
     environment:
@@ -61,6 +64,7 @@ services:
   # ==========================================
   campuslab-ms-audit:
     image: campuslab/audit:ep5-final-20261208
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8084:8084"
     volumes:
@@ -74,6 +78,7 @@ services:
   # ==========================================
   campuslab-ms-report:
     image: campuslab/report:ep5-final-20261209
+    restart: unless-stopped
     ports:
       - "127.0.0.1:18087:8085"
     environment:
@@ -88,6 +93,7 @@ services:
   # ==========================================
   campuslab-ms-kafka-admin:
     image: campuslab/kafka-admin:ep5-final-20261208
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8086:8086"
     environment:
@@ -99,6 +105,7 @@ services:
   # ==========================================
   campuslab-ms-notify:
     image: campuslab/notify:ep5-final-20261208
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8083:8083"
     environment:
@@ -112,6 +119,7 @@ services:
   # ==========================================
   campuslab-ms-rabbit-admin:
     image: campuslab/rabbit-admin:ep5-final-20261209
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8082:8082"
     environment:
