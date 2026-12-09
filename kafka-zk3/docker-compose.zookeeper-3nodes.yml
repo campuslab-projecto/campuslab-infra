@@ -1,0 +1,65 @@
+﻿services:
+  zookeeper:
+    environment:
+      ZOOKEEPER_SERVER_ID: 1
+      ZOOKEEPER_SERVERS: "zookeeper:2888:3888;zookeeper2:2888:3888;zookeeper3:2888:3888"
+      ZOOKEEPER_INIT_LIMIT: 10
+      ZOOKEEPER_SYNC_LIMIT: 5
+    volumes:
+      - ep5-zk3-zk1-data:/var/lib/zookeeper/data
+      - ep5-zk3-zk1-log:/var/lib/zookeeper/log
+
+  zookeeper2:
+    image: confluentinc/cp-zookeeper:7.9.11
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_SERVER_ID: 2
+      ZOOKEEPER_SERVERS: "zookeeper:2888:3888;zookeeper2:2888:3888;zookeeper3:2888:3888"
+      ZOOKEEPER_INIT_LIMIT: 10
+      ZOOKEEPER_SYNC_LIMIT: 5
+    volumes:
+      - ep5-zk3-zk2-data:/var/lib/zookeeper/data
+      - ep5-zk3-zk2-log:/var/lib/zookeeper/log
+
+  zookeeper3:
+    image: confluentinc/cp-zookeeper:7.9.11
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_SERVER_ID: 3
+      ZOOKEEPER_SERVERS: "zookeeper:2888:3888;zookeeper2:2888:3888;zookeeper3:2888:3888"
+      ZOOKEEPER_INIT_LIMIT: 10
+      ZOOKEEPER_SYNC_LIMIT: 5
+    volumes:
+      - ep5-zk3-zk3-data:/var/lib/zookeeper/data
+      - ep5-zk3-zk3-log:/var/lib/zookeeper/log
+
+  kafka1:
+    environment:
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper:2181,zookeeper2:2181,zookeeper3:2181"
+    volumes:
+      - ep5-zk3-kafka1-data:/var/lib/kafka/data
+
+  kafka2:
+    environment:
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper:2181,zookeeper2:2181,zookeeper3:2181"
+    volumes:
+      - ep5-zk3-kafka2-data:/var/lib/kafka/data
+
+  kafka3:
+    environment:
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper:2181,zookeeper2:2181,zookeeper3:2181"
+    volumes:
+      - ep5-zk3-kafka3-data:/var/lib/kafka/data
+
+volumes:
+  ep5-zk3-zk1-data:
+  ep5-zk3-zk1-log:
+  ep5-zk3-zk2-data:
+  ep5-zk3-zk2-log:
+  ep5-zk3-zk3-data:
+  ep5-zk3-zk3-log:
+  ep5-zk3-kafka1-data:
+  ep5-zk3-kafka2-data:
+  ep5-zk3-kafka3-data:
