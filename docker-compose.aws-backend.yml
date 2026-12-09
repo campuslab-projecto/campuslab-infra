@@ -60,7 +60,7 @@ services:
   # MICROSERVICIO DE AUDITORIA
   # ==========================================
   campuslab-ms-audit:
-    image: campuslab/audit:ep5
+    image: campuslab/audit:ep5-final-20261208
     ports:
       - "127.0.0.1:8084:8084"
     volumes:
@@ -87,7 +87,7 @@ services:
   # MICROSERVICIO KAFKA ADMIN
   # ==========================================
   campuslab-ms-kafka-admin:
-    image: campuslab/kafka-admin:ep5
+    image: campuslab/kafka-admin:ep5-final-20261208
     ports:
       - "127.0.0.1:8086:8086"
     environment:
@@ -98,7 +98,7 @@ services:
   # MICROSERVICIO DE NOTIFICACIONES
   # ==========================================
   campuslab-ms-notify:
-    image: campuslab/notify:ep5-candidate
+    image: campuslab/notify:ep5-final-20261208
     ports:
       - "127.0.0.1:8083:8083"
     environment:
