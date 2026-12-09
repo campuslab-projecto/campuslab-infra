@@ -73,7 +73,7 @@ services:
   # MICROSERVICIO DE REPORTES
   # ==========================================
   campuslab-ms-report:
-    image: campuslab/report:ep5
+    image: campuslab/report:ep5-final-20261209
     ports:
       - "127.0.0.1:18087:8085"
     environment:
@@ -111,7 +111,7 @@ services:
   # MICROSERVICIO RABBIT ADMIN
   # ==========================================
   campuslab-ms-rabbit-admin:
-    image: campuslab/rabbit-admin:ep5-candidate
+    image: campuslab/rabbit-admin:ep5-final-20261209
     ports:
       - "127.0.0.1:8082:8082"
     environment:
