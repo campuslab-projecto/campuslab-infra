@@ -29,7 +29,7 @@ services:
   # MICROSERVICIO CATALOG - ORACLE
   # ==========================================
   campuslab-ms-catalog:
-    image: campuslab/catalog:ep5
+    image: campuslab/catalog:ep5-final-20261208
     environment:
       SPRING_PROFILES_ACTIVE: "oracle"
       SPRING_DATASOURCE_URL: "${AWS_CATALOG_DB_URL:?Configurar AWS_CATALOG_DB_URL}"
