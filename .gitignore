@@ -8,3 +8,14 @@
 aws-backend.env
 aws-backend.env.*
 !aws-backend.env.example
+
+# Archivos que no deben subirse
+*.tar
+*.bak
+*.bak-*
+target/
+*.pem
+.env
+.env.*
+node_modules/
+
