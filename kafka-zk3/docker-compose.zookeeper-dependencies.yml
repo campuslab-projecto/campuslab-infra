@@ -1,0 +1,27 @@
+﻿services:
+  kafka1:
+    depends_on:
+      zookeeper:
+        condition: service_started
+      zookeeper2:
+        condition: service_started
+      zookeeper3:
+        condition: service_started
+
+  kafka2:
+    depends_on:
+      zookeeper:
+        condition: service_started
+      zookeeper2:
+        condition: service_started
+      zookeeper3:
+        condition: service_started
+
+  kafka3:
+    depends_on:
+      zookeeper:
+        condition: service_started
+      zookeeper2:
+        condition: service_started
+      zookeeper3:
+        condition: service_started

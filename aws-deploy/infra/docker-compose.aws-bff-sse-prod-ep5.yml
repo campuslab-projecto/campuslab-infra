@@ -1,0 +1,6 @@
+services:
+  campuslab-bff:
+    image: campuslab-bff:sse-ep5-20261212
+    restart: unless-stopped
+    environment:
+      SPRING_MVC_ASYNC_REQUEST_TIMEOUT: "600000"

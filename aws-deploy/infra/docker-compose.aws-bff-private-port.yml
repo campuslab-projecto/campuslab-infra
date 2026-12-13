@@ -1,0 +1,4 @@
+services:
+  campuslab-bff:
+    ports:
+      - "172.31.37.203:8080:8080"

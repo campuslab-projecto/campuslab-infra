@@ -1,0 +1,12 @@
+services:
+  campuslab-ms-bookings:
+    env_file:
+      - .env.campuslab-rabbit
+
+  campuslab-ms-notify:
+    env_file:
+      - .env.campuslab-rabbit
+
+  campuslab-ms-rabbit-admin:
+    env_file:
+      - .env.campuslab-rabbit

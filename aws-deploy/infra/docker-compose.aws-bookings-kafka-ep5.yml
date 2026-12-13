@@ -1,0 +1,5 @@
+services:
+  campuslab-ms-bookings:
+    environment:
+      CAMPUSLAB_KAFKA_ENABLED: "true"
+    restart: unless-stopped

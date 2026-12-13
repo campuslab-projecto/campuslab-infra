@@ -1,0 +1,4 @@
+services:
+  campuslab-ms-audit:
+    image: campuslab/audit:ep5-sse-heartbeat-20261212
+    restart: unless-stopped
