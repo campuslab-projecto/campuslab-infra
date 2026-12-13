@@ -1,0 +1,4 @@
+services:
+  campuslab-bff:
+    image: campuslab-bff:sse-ep5-20261212
+    restart: "no"

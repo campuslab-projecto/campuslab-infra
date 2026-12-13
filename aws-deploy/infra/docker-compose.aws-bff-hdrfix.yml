@@ -1,0 +1,4 @@
+services:
+  campuslab-bff:
+    image: campuslab-bff:hdr-fix-20261213
+    restart: unless-stopped
