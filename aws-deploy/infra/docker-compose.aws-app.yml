@@ -1,0 +1,43 @@
+services:
+  campuslab-ms-bookings:
+    environment:
+      DB_URL: jdbc:h2:file:/app/data/bookingsdb
+      KAFKA_BOOTSTRAP_SERVERS: kafka1:29092,kafka2:29092,kafka3:29092
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      CATALOG_SERVICE_URL: http://campuslab-ms-catalog:8087
+    volumes:
+      - campuslab_bookings_data:/app/data
+
+  campuslab-ms-audit:
+    environment:
+      DB_URL: jdbc:h2:file:/app/data/campuslab-audit
+      KAFKA_BOOTSTRAP_SERVERS: kafka1:29092,kafka2:29092,kafka3:29092
+    volumes:
+      - campuslab_audit_data:/app/data
+
+  campuslab-ms-report:
+    environment:
+      DB_URL: jdbc:h2:file:/app/data/reportdb
+      KAFKA_BOOTSTRAP_SERVERS: kafka1:29092,kafka2:29092,kafka3:29092
+    volumes:
+      - campuslab_report_data:/app/data
+
+  campuslab-ms-notify:
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+
+  campuslab-ms-rabbit-admin:
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+
+  campuslab-ms-kafka-admin:
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka1:29092,kafka2:29092,kafka3:29092
+
+volumes:
+  campuslab_bookings_data:
+  campuslab_audit_data:
+  campuslab_report_data:

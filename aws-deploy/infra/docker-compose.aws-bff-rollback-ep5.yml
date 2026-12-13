@@ -1,0 +1,4 @@
+services:
+  campuslab-bff:
+    image: campuslab-bff:base-pre-cors-ep5
+    restart: unless-stopped

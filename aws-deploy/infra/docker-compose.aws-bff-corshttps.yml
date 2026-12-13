@@ -1,0 +1,4 @@
+services:
+  campuslab-bff:
+    image: campuslab-bff:cors-https-20261213
+    restart: unless-stopped

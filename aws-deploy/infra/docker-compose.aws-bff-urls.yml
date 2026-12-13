@@ -1,0 +1,7 @@
+services:
+  campuslab-bff:
+    environment:
+      BOOKINGS_SERVICE_URL: http://campuslab-ms-bookings:8081
+      AUDIT_SERVICE_URL: http://campuslab-ms-audit:8084
+      RABBIT_ADMIN_SERVICE_URL: http://campuslab-ms-rabbit-admin:8082
+      KAFKA_ADMIN_SERVICE_URL: http://campuslab-ms-kafka-admin:8086

@@ -1,0 +1,49 @@
+services:
+
+  campuslab-bff:
+    networks:
+      - default
+
+  campuslab-ms-bookings:
+    networks:
+      - default
+      - kafka
+      - rabbit
+
+  campuslab-ms-catalog:
+    networks:
+      - default
+
+  campuslab-ms-audit:
+    networks:
+      - default
+      - kafka
+
+  campuslab-ms-report:
+    networks:
+      - default
+      - kafka
+
+  campuslab-ms-notify:
+    networks:
+      - default
+      - rabbit
+
+  campuslab-ms-kafka-admin:
+    networks:
+      - default
+      - kafka
+
+  campuslab-ms-rabbit-admin:
+    networks:
+      - default
+      - rabbit
+
+networks:
+  kafka:
+    external: true
+    name: campuslab-kafka-lab_default
+
+  rabbit:
+    external: true
+    name: campuslab-shared

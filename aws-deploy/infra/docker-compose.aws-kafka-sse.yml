@@ -1,0 +1,4 @@
+services:
+  campuslab-ms-kafka-admin:
+    image: campuslab/kafka-admin:ep5-sse-20261213
+    restart: unless-stopped

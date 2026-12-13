@@ -1,0 +1,42 @@
+# CampusLab EP5 - Overlay AWS candidato
+# NO EJECUTAR sin completar validaciones de despliegue.
+# Se aplica despues de los Compose AWS existentes.
+
+services:
+  campuslab-bff:
+    image: campuslab/bff:ep5-final-20261208
+    environment:
+      CATALOG_SERVICE_URL: http://campuslab-ms-catalog:8087
+      REPORT_SERVICE_URL: "http://campuslab-ms-report:8085"
+      NOTIFY_SERVICE_URL: "http://campuslab-ms-notify:8083"
+
+  campuslab-ms-bookings:
+    image: campuslab/bookings:ep5-final-20261208
+
+  campuslab-ms-catalog:
+    image: campuslab/catalog:ep5-final-20261208
+    ports:
+      - "127.0.0.1:8087:8087"
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/app/data/catalogdb
+    volumes:
+      - campuslab_catalog_data:/app/data
+
+  campuslab-ms-audit:
+    image: campuslab/audit:ep5-final-20261208
+
+  campuslab-ms-report:
+    image: campuslab/report:ep5-final-20261209
+
+  campuslab-ms-kafka-admin:
+    image: campuslab/kafka-admin:ep5-final-20261208
+
+  campuslab-ms-rabbit-admin:
+    image: campuslab/rabbit-admin:ep5-final-20261209
+
+  campuslab-ms-notify:
+    image: campuslab/notify:ep5-final-20261208
+
+volumes:
+  campuslab_catalog_data:
