@@ -8,3 +8,5 @@
 # Respaldos locales de preparacion EP5
 /.gitignore.backup-*
 /docker-compose.aws-ep5-final.yml.backup-*
+*.bak
+*.bak-*
